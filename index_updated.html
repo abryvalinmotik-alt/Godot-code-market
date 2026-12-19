@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Godot Code Market — инструменты для Godot 4.x</title>
+<style>
+:root{--bg:#080c16;--panel:#10182a;--panel2:#141f35;--line:#24314d;--text:#eef3ff;--muted:#9aa8c3;--blue:#48a5ff;--purple:#9b70ff;--green:#55d6a0;--danger:#ff6b83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#20234d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#090e1bed;backdrop-filter:blur(16px);border-bottom:1px solid #202b43}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.2px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3b9eff,#9367ff);display:grid;place-items:center;box-shadow:0 7px 25px #586cff55}.logo svg{width:25px;height:25px}
+nav{display:flex;gap:20px;align-items:center}nav a,.foot a{color:var(--muted);text-decoration:none}nav a:hover,.foot a:hover{color:white}
+.navright{display:flex;align-items:center;gap:10px}.lang,.admin-link{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+main{padding:42px 0 70px}.intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.eyebrow{color:#8abfff;text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:800}.intro h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:9px 0 10px;letter-spacing:-1.6px}.intro p{color:var(--muted);max-width:650px;margin:0}.tag{white-space:nowrap;border:1px solid #30466b;color:#b8d9ff;background:#14243c;padding:9px 13px;border-radius:999px;font-size:12px}
+.tools{display:flex;gap:12px;margin:28px 0 20px}.search{flex:1;position:relative}.search input{width:100%;padding:14px 16px 14px 44px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:white;outline:none}.search input:focus{border-color:var(--blue)}.search span{position:absolute;left:15px;top:10px;font-size:20px;color:var(--muted)}
+select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:0 14px;min-width:145px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{background:linear-gradient(160deg,#141f35,#0f1728);border:1px solid var(--line);border-radius:18px;padding:21px;display:flex;flex-direction:column;min-height:290px;transition:transform .2s,border-color .2s,box-shadow .2s}.product:hover{transform:translateY(-4px);border-color:#527fbd;box-shadow:0 14px 35px #0005}.product-top{display:flex;justify-content:space-between;align-items:center}.glyph{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:#1d3152;color:#8bc5ff;font-size:21px}.compat{font-size:11px;color:#a8b7d1;border:1px solid #33425f;border-radius:20px;padding:5px 8px}.product h2{font-size:19px;margin:17px 0 7px}.product p{color:var(--muted);margin:0 0 18px;font-size:13px}.product-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.price{font-size:22px;font-weight:800}.buy,.primary{border:0;border-radius:11px;padding:11px 17px;color:#06101e;font-weight:800;background:linear-gradient(110deg,#56b5ff,#a78bff);box-shadow:0 5px 18px #579dff22}.buy:hover,.primary:hover{filter:brightness(1.1)}.empty{display:none;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+section.info{margin-top:60px}.section-title{font-size:25px;margin:0 0 18px}.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.faq b{display:block;margin-bottom:5px}.faq p{margin:0;color:var(--muted);font-size:13px}
+footer{border-top:1px solid #202b43;padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#03060dcc;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(520px,100%);background:#111a2d;border:1px solid #334566;border-radius:20px;padding:24px;box-shadow:0 25px 90px #0009;max-height:90vh;overflow:auto}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px}.close{float:right;border:0;background:transparent;color:#9eacc6;font-size:24px}.field{display:block;margin:13px 0}.field label{display:block;color:#b8c5db;font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;background:#0a1120;border:1px solid #30405f;border-radius:10px;color:white}.field textarea{min-height:85px;resize:vertical}.notice{background:#1b2c47;border:1px solid #35547c;padding:12px;border-radius:11px;color:#b9d8ff;font-size:12px;margin:13px 0}.wide{width:100%;margin-top:8px}.admin-panel{display:none}.admin-panel.show{display:block}.admin-list{margin-top:15px}.admin-item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:12px}.danger{background:#482333;color:#ffdce3;border:1px solid #754052;border-radius:8px;padding:7px 10px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.intro{align-items:start;flex-direction:column}.tag{white-space:normal}}
+@media(max-width:560px){.wrap{padding:0 15px}.nav{height:65px}.brand{font-size:13px}.logo{width:34px;height:34px}.grid,.faq-grid{grid-template-columns:1fr}.tools{flex-direction:column}.tools select{height:46px}.product{min-height:260px}main{padding-top:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo"><svg viewBox="0 0 64 64" fill="none" aria-label="Godot"><path d="M18 15h28v8h8v28H10V23h8v-8Z" stroke="white" stroke-width="4" stroke-linejoin="round"/><path d="M23 32h5m8 0h5M25 43h14" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M27 8v7m10-7v7" stroke="white" stroke-width="4" stroke-linecap="round"/></svg></span><span>GODOT CODE MARKET</span></a>
+<nav><a href="#catalog" data-i="catalog">Каталог</a><a href="#faq" data-i="faq">FAQ</a><a href="#contacts" data-i="contacts">Контакты</a></nav>
+<div class="navright"><button class="lang" id="langBtn">EN</button><button class="admin-link" id="adminOpen">Админ</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Инструменты для разработчиков</div><h1 data-i="heading">Godot Code Market</h1><p data-i="sub">Готовые решения и инструменты для проектов на Godot 4.x. Выбирай нужное и ускоряй разработку.</p></div><div class="tag">Совместимость: Godot 4.x</div></div>
+<div id="catalog"><div class="tools"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Поиск по названию и описанию…"></div><select id="sort"><option value="default">Сначала популярные</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select></div>
+<div class="grid" id="products"></div><div class="empty" id="empty">Ничего не найдено. Попробуй изменить запрос.</div></div>
+<section class="info" id="faq"><h2 class="section-title" data-i="faqtitle">Частые вопросы</h2><div class="faq-grid">
+<div class="faq"><b data-i="q1">Для какой версии Godot подходят товары?</b><p data-i="a1">Товары в каталоге рассчитаны на Godot 4.x. Точную совместимость конкретного продукта укажем в его описании.</p></div>
+<div class="faq"><b data-i="q2">Как получить купленный товар?</b><p data-i="a2">После подтверждения оплаты сайт покажет страницу покупки и отправит письмо со ссылкой или ZIP-вложением.</p></div>
+<div class="faq"><b data-i="q3">Нужен ли аккаунт?</b><p data-i="a3">Нет. Для покупки понадобится только электронная почта.</p></div>
+<div class="faq"><b data-i="q4">Как связаться с поддержкой?</b><p data-i="a4">Напиши нам на электронную почту, указанную внизу сайта.</p></div>
+</div></section>
+</main>
+<footer id="contacts"><div class="wrap foot"><span>© 2026 Godot Code Market</span><span>Контакты: <a href="mailto:support@example.com">support@example.com</a></span></div></footer>
+
+<div class="modal" id="checkout"><div class="dialog"><button class="close" data-close="checkout">×</button><h2 data-i="checkoutTitle">Покупка товара</h2><p id="chosen"></p><div class="field"><label data-i="emailLabel">Электронная почта</label><input id="buyerEmail" type="email" placeholder="name@example.com"></div><div class="field"><label data-i="promoLabel">Промокод (если есть)</label><input id="promo" placeholder="PROMO"></div><div class="notice" data-i="paymentNote">Приём оплаты пока не подключён. Покупка станет доступна после настройки платёжного сервиса.</div><button class="primary wide" id="continueBuy" data-i="continue">Продолжить</button></div></div>
+
+<div class="modal" id="admin"><div class="dialog"><button class="close" data-close="admin">×</button><h2>Панель администратора</h2><div class="notice">Это демонстрационный интерфейс. Пароль, товары и загрузки здесь не защищены сервером и не подходят для реальных продаж.</div><div id="adminLogin"><div class="field"><label>Пароль администратора</label><input id="adminPass" type="password" placeholder="Введите пароль"></div><button class="primary wide" id="loginAdmin">Войти</button></div><div class="admin-panel" id="adminPanel"><div class="field"><label>Название товара</label><input id="newName"></div><div class="field"><label>Описание</label><textarea id="newDesc"></textarea></div><div class="field"><label>Цена, ₽</label><input id="newPrice" type="number" min="0"></div><button class="primary wide" id="addProduct">Добавить товар</button><div class="admin-list" id="adminList"></div></div></div></div>
+<script>
+const defaults=[
+{id:1,icon:"⌗",name:"Автоколлизия 3D-моделей",desc:"Автоматическое создание и применение коллизий для 3D-моделей в проектах Godot 4.x.",price:490},
+{id:2,icon:"◉",name:"Поворот камеры мышью",desc:"Готовая система управления камерой от первого или третьего лица с помощью мыши.",price:390},
+{id:3,icon:"⌘",name:"Онлайн-мультиплеер",desc:"Основа сетевой многопользовательской системы для проекта на Godot 4.x.",price:990}
+];
+let products=JSON.parse(localStorage.getItem("gcm_products")||"null")||defaults;
+let current=null,lang="ru";
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem("gcm_products",JSON.stringify(products))}
+function render(){
+ let q=$("#search").value.toLowerCase(),list=products.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q));
+ if($("#sort").value==="low")list.sort((a,b)=>a.price-b.price);if($("#sort").value==="high")list.sort((a,b)=>b.price-a.price);
+ $("#products").innerHTML=list.map(p=>`<article class="product"><div class="product-top"><div class="glyph">${p.icon||"◇"}</div><span class="compat">Godot 4.x</span></div><h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p><div class="product-bottom"><span class="price">${Number(p.price).toLocaleString("ru-RU")} ₽</span><button class="buy" data-buy="${p.id}">${lang==="ru"?"Купить":"Buy"}</button></div></article>`).join("");
+ $("#empty").style.display=list.length?"none":"block";
+ document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>openBuy(Number(b.dataset.buy)));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openBuy(id){current=products.find(p=>p.id===id);$("#chosen").textContent=current.name+" — "+current.price+" ₽";$("#checkout").classList.add("show")}
+$("#search").addEventListener("input",render);$("#sort").addEventListener("change",render);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("#"+b.dataset.close).classList.remove("show"));
+$("#continueBuy").onclick=()=>{let e=$("#buyerEmail").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){alert("Введи корректную электронную почту.");return}alert("Это демонстрация интерфейса. Оплата и отправка ZIP пока не подключены.");};
+$("#adminOpen").onclick=()=>$("#admin").classList.add("show");
+$("#loginAdmin").onclick=()=>{if($("#adminPass").value==="d4fb9639"){ $("#adminLogin").style.display="none";$("#adminPanel").classList.add("show");renderAdmin()}else alert("Для демонстрации пароль: d4fb9639")};
+function renderAdmin(){$("#adminList").innerHTML=products.map(p=>`<div class="admin-item"><span>${esc(p.name)}</span><button class="danger" data-del="${p.id}">Удалить</button></div>`).join("");document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{products=products.filter(p=>p.id!==Number(b.dataset.del));save();render();renderAdmin()})}
+$("#addProduct").onclick=()=>{let name=$("#newName").value.trim(),desc=$("#newDesc").value.trim(),price=Number($("#newPrice").value);if(!name||!desc||!Number.isFinite(price)||price<0){alert("Заполни название, описание и цену.");return}products.push({id:Date.now(),icon:"◇",name,desc,price});save();render();renderAdmin();$("#newName").value=$("#newDesc").value=$("#newPrice").value=""};
+const translations={en:{catalog:"Catalog",faq:"FAQ",contacts:"Contacts",heading:"Godot Code Market",sub:"Ready-made solutions and tools for Godot 4.x projects. Choose what you need and speed up development.",faqtitle:"Frequently asked questions",q1:"Which Godot versions are supported?",a1:"Products are designed for Godot 4.x. Exact compatibility will be listed in each product description.",q2:"How do I receive a purchase?",a2:"After payment confirmation, the site will show a purchase page and email a link or ZIP attachment.",q3:"Do I need an account?",a3:"No. You only need an email address to purchase.",q4:"How can I contact support?",a4:"Email us at the address shown at the bottom of the site.",checkoutTitle:"Purchase product",emailLabel:"Email address",promoLabel:"Promo code (optional)",paymentNote:"Payments are unavailable until a payment provider is configured.",continue:"Continue"}};
+$("#langBtn").onclick=()=>{lang=lang==="ru"?"en":"ru";$("#langBtn").textContent=lang==="ru"?"EN":"RU";document.querySelectorAll("[data-i]").forEach(el=>{let k=el.dataset.i;if(lang==="en"&&translations.en[k])el.textContent=translations.en[k];else if(lang==="ru")location.reload()});render()};
+render();
+</script>
+</body></html>
